@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="edu.utsa.cs3443.plainsight.mason.ChatController"
+            stylesheets="@plainsight.css"
+            styleClass="chat-root">
+    <left>
+        <HBox>
+            <VBox alignment="TOP_CENTER" spacing="18" prefWidth="72"
+                  minWidth="72" maxWidth="72" styleClass="space-rail">
+                <padding>
+                    <Insets top="16" bottom="16"/>
+                </padding>
+
+                <Button text="HQ" onAction="#handleHome"
+                        styleClass="space-button,space-active">
+                    <tooltip>
+                        <Tooltip text="All conversations"/>
+                    </tooltip>
+                </Button>
+
+                <Separator prefWidth="32" maxWidth="32" styleClass="rail-separator"/>
+                <VBox fx:id="serverButtons" spacing="8" alignment="TOP_CENTER"/>
+
+                <Button text="+" onAction="#handleCreateServer"
+                        accessibleText="Create server" styleClass="space-button,space-add">
+                    <tooltip>
+                        <Tooltip text="Create a server"/>
+                    </tooltip>
+                </Button>
+
+                <Region VBox.vgrow="ALWAYS"/>
+
+                <Button onAction="#handleOpenSettings" accessibleText="Settings"
+                        styleClass="rail-settings">
+                    <graphic>
+                        <SVGPath
+                                content="M12 8 A4 4 0 1 0 12 16 A4 4 0 1 0 12 8 M10 2 L14 2 L15 5 L18 6 L21 6 L23 10 L21 12 L21 15 L20 18 L17 18 L15 21 L10 22 L8 19 L5 18 L3 9 L4 6 L7 6 Z"
+                                styleClass="line-icon"/>
+                    </graphic>
+                    <tooltip>
+                        <Tooltip text="Settings"/>
+                    </tooltip>
+                </Button>
+            </VBox>
+
+            <VBox prefWidth="260" minWidth="220" maxWidth="260"
+                  spacing="22" styleClass="navigation-sidebar">
+                <padding>
+                    <Insets top="20" right="16" bottom="18" left="16"/>
+                </padding>
+
+                <VBox spacing="8">
+                    <Label text="Plainsight" styleClass="sidebar-title"/>
+                    <Label text="Channels" styleClass="outline-badge"/>
+                </VBox>
+
+                <VBox spacing="10">
+                    <HBox alignment="CENTER_LEFT">
+                        <Label text="TEXT CHANNELS" styleClass="category-label"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button text="⊕" onAction="#handleJoinChannel"
+                                styleClass="sidebar-icon-button"
+                                accessibleText="Create channel"/>
+                    </HBox>
+                    <ListView fx:id="conversationList" styleClass="channel-list"
+                              prefHeight="230" minHeight="120" maxHeight="300"/>
+                </VBox>
+
+                <Button text="Friends" onAction="#handleOpenFriends"
+                        maxWidth="Infinity" styleClass="sidebar-nav">
+                    <graphic>
+                        <SVGPath
+                                content="M9 11 A4 4 0 1 0 9 3 A4 4 0 1 0 9 11 M2 21 L2 18 Q2 14 9 14 Q16 14 16 18 L16 21 M17 4 Q23 4 22 8 Q22 11 18 11 M19 14 Q23 14 23 18 L23 21"
+                                styleClass="line-icon"/>
+                    </graphic>
+                </Button>
+
+                <VBox spacing="10">
+                    <Label text="YOUR LOCAL WORKSPACE" styleClass="category-label"/>
+                    <Label text="Accounts and messages stay on this computer."
+                           wrapText="true" styleClass="sidebar-empty"/>
+                </VBox>
+
+                <Region VBox.vgrow="ALWAYS"/>
+                <Button text="Log out" onAction="#handleLogout"
+                        maxWidth="Infinity" styleClass="sidebar-logout"/>
+            </VBox>
+        </HBox>
+    </left>
+
+    <center>
+        <BorderPane styleClass="chat-viewport">
+            <top>
+                <HBox alignment="CENTER_LEFT" spacing="12" minHeight="64"
+                      prefHeight="64" styleClass="chat-header">
+                    <padding>
+                        <Insets top="12" right="24" bottom="12" left="24"/>
+                    </padding>
+
+                    <Label text="#" styleClass="channel-hash"/>
+                    <Label fx:id="channelTitle" text="Your conversations"
+                           styleClass="channel-title"/>
+                    <Separator orientation="VERTICAL" maxHeight="18"/>
+                    <Label fx:id="channelDescription" text="Select a channel to begin"
+                           styleClass="channel-description"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="Refresh" onAction="#handleRefresh"
+                            styleClass="secondary-button"/>
+                    <TextField fx:id="searchField" promptText="Search Workspace"
+                               prefWidth="200" maxWidth="200" styleClass="workspace-search"/>
+                </HBox>
+            </top>
+
+            <center>
+                <VBox>
+                    <ListView fx:id="messageList" styleClass="message-list"
+                              VBox.vgrow="ALWAYS"/>
+
+                    <HBox alignment="CENTER" spacing="12" styleClass="composer"
+                          BorderPane.alignment="CENTER">
+                        <VBox.margin>
+                            <Insets top="12" right="30" bottom="32" left="30"/>
+                        </VBox.margin>
+
+                        <TextField fx:id="messageField"
+                                   promptText="Select a channel to start messaging"
+                                   onAction="#handleSend" HBox.hgrow="ALWAYS"
+                                   styleClass="message-input"/>
+
+                        <Button fx:id="sendButton" onAction="#handleSend"
+                                accessibleText="Send message" styleClass="send-button">
+                            <graphic>
+                                <SVGPath content="M22 2 L15 22 L11 13 L2 9 Z M11 13 L22 2"
+                                         styleClass="line-icon"/>
+                            </graphic>
+                            <tooltip>
+                                <Tooltip text="Send message"/>
+                            </tooltip>
+                        </Button>
+                    </HBox>
+                </VBox>
+            </center>
+
+            <bottom>
+                <HBox alignment="CENTER_LEFT" spacing="10" minHeight="48"
+                      prefHeight="48" styleClass="status-bar">
+                    <padding>
+                        <Insets top="10" right="24" bottom="10" left="16"/>
+                    </padding>
+
+                    <Circle radius="3" styleClass="status-dot"/>
+                    <Label fx:id="connectionLabel" text="LOCAL MODE"
+                           styleClass="connection-label"/>
+                    <Label fx:id="statusLabel" HBox.hgrow="ALWAYS"
+                           maxWidth="Infinity" styleClass="status-text"/>
+                    <Label text="Plainsight" styleClass="footer-brand"/>
+                </HBox>
+            </bottom>
+        </BorderPane>
+    </center>
+</BorderPane>

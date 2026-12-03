@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.geometry.Insets?>
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="edu.utsa.cs3443.plainsight.santiago.controller.SettingsController" styleClass="chat-root">
+    <left>
+        <VBox prefWidth="260" minWidth="260" spacing="22" styleClass="navigation-sidebar">
+            <padding>
+                <Insets top="28" right="20" bottom="24" left="20"/>
+            </padding>
+            <Label text="System Settings" styleClass="sidebar-title"/>
+            <Label fx:id="accountLabel" styleClass="category-label"/>
+            <Label text="USER SETTINGS" styleClass="category-label"/>
+            <Button text="My Account Profile" onAction="#showProfile" maxWidth="Infinity"
+                    styleClass="sidebar-nav"/>
+            <Button text="Privacy and Storage" onAction="#showPrivacy" maxWidth="Infinity"
+                    styleClass="sidebar-nav"/>
+            <Label text="APP PREFERENCES" styleClass="category-label"/>
+            <Button text="Appearance and Theme" onAction="#showAppearance" maxWidth="Infinity"
+                    styleClass="sidebar-nav"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Button text="Back to chat" onAction="#handleBack" maxWidth="Infinity" styleClass="sidebar-nav"/>
+            <Button fx:id="logoutButton" text="Log out" onAction="#handleLogout" maxWidth="Infinity"
+                    styleClass="sidebar-logout"/>
+        </VBox>
+    </left>
+    <center>
+        <BorderPane>
+            <top>
+                <HBox alignment="CENTER_LEFT" minHeight="64" styleClass="chat-header">
+                    <padding>
+                        <Insets left="32"/>
+                    </padding>
+                    <Label text="Account Settings" styleClass="channel-title"/>
+                </HBox>
+            </top>
+            <center>
+                <ScrollPane fitToWidth="true" styleClass="settings-scroll">
+                    <VBox spacing="24">
+                        <padding>
+                            <Insets top="36" right="40" bottom="36" left="40"/>
+                        </padding>
+                        <VBox fx:id="profilePane" spacing="18" maxWidth="650">
+                            <Label text="My Account Profile" styleClass="login-title"/>
+                            <Label text="Manage your profile on this computer." wrapText="true" styleClass="muted"/>
+                            <HBox spacing="20" alignment="CENTER_LEFT">
+                                <ImageView fx:id="avatarView" fitWidth="96" fitHeight="96" preserveRatio="true"/>
+                                <VBox spacing="10">
+                                    <Button text="Choose avatar" onAction="#handleUploadAvatar"
+                                            styleClass="secondary-button"/>
+                                    <Button text="Remove avatar" onAction="#handleRemoveAvatar"
+                                            styleClass="secondary-button"/>
+                                </VBox>
+                            </HBox>
+                            <TextField fx:id="avatarField" editable="false" promptText="No profile image selected"
+                                       styleClass="login-input"/>
+                            <Label text="DISPLAY NAME" styleClass="field-label"/>
+                            <TextField fx:id="displayNameField" styleClass="login-input"/>
+                            <Label text="TITLE" styleClass="field-label"/>
+                            <TextField fx:id="titleField" styleClass="login-input"/>
+                            <Label text="EMAIL" styleClass="field-label"/>
+                            <TextField fx:id="emailField" styleClass="login-input"/>
+                            <Button fx:id="saveProfileButton" text="Save profile" onAction="#handleSaveProfile"
+                                    styleClass="primary-button"/>
+                        </VBox>
+                        <VBox fx:id="privacyPane" spacing="22" maxWidth="650">
+                            <Label text="Privacy and Storage" styleClass="login-title"/>
+                            <Label text="This app saves accounts, settings and messages locally. All accounts on this computer share the channel history."
+                                   wrapText="true" styleClass="muted"/>
+                            <Label text="Clear local messages" styleClass="channel-title"/>
+                            <Label text="This removes all saved channel and direct messages in the local workspace. Accounts, channels, profiles and preferences are kept. There is no server copy to restore."
+                                   wrapText="true" styleClass="muted"/>
+                            <Button fx:id="clearMessagesButton" text="Clear local messages"
+                                    onAction="#handleDeleteCache" styleClass="secondary-button"/>
+                        </VBox>
+                        <VBox fx:id="appearancePane" spacing="22" maxWidth="650">
+                            <Label text="Appearance and Theme" styleClass="login-title"/>
+                            <Label text="Choose a theme for this account. It will also apply to chat."
+                                   wrapText="true" styleClass="muted"/>
+                            <ComboBox fx:id="themeChoice" prefWidth="240" onAction="#handleThemeChange"/>
+                        </VBox>
+                        <Label fx:id="messageLabel" wrapText="true"/>
+                    </VBox>
+                </ScrollPane>
+            </center>
+        </BorderPane>
+    </center>
+</BorderPane>

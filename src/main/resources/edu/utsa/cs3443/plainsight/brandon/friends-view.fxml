@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.utsa.cs3443.plainsight.brandon.FriendsController"
+            styleClass="chat-root">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="16" minHeight="64" styleClass="chat-header">
+            <padding>
+                <Insets left="24" right="24"/>
+            </padding>
+            <Label text="Friends" styleClass="channel-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Back to chat" onAction="#handleBack" styleClass="secondary-button"/>
+            <Button text="Settings" onAction="#handleSettings" styleClass="secondary-button"/>
+        </HBox>
+    </top>
+    <left>
+        <VBox spacing="16" prefWidth="310" styleClass="navigation-sidebar">
+            <padding>
+                <Insets top="24" right="20" bottom="24" left="20"/>
+            </padding>
+            <Label text="LOCAL FRIENDS" styleClass="category-label"/>
+            <TextField fx:id="usernameField" promptText="Local username" styleClass="login-input"/>
+            <Button fx:id="addFriendButton" text="Add Friend" onAction="#handleAddFriend" maxWidth="Infinity"
+                    styleClass="primary-button"/>
+            <ListView fx:id="friendsListView" VBox.vgrow="ALWAYS" styleClass="channel-list"/>
+            <Button fx:id="removeFriendButton" text="Remove Selected Friend" onAction="#handleRemoveFriend"
+                    maxWidth="Infinity" styleClass="sidebar-nav"/>
+            <Label text="Friend lists are local. Presence and online status are not tracked." wrapText="true"
+                   styleClass="sidebar-empty"/>
+        </VBox>
+    </left>
+    <center>
+        <VBox spacing="16">
+            <padding>
+                <Insets top="24" right="24" bottom="24" left="24"/>
+            </padding>
+            <HBox alignment="CENTER_LEFT">
+                <Label fx:id="conversationLabel" text="Direct messages" styleClass="channel-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Refresh" onAction="#handleRefresh" styleClass="secondary-button"/>
+            </HBox>
+            <ListView fx:id="messagesListView" VBox.vgrow="ALWAYS" styleClass="message-list"/>
+            <HBox spacing="10" styleClass="composer">
+                <TextField fx:id="messageField" promptText="Write a local direct message" onAction="#handleSendMessage"
+                           HBox.hgrow="ALWAYS" styleClass="message-input"/>
+                <Button fx:id="sendMessageButton" text="Send" onAction="#handleSendMessage"
+                        styleClass="primary-button"/>
+            </HBox>
+            <Label fx:id="statusLabel" text="Messages are saved on this computer. Log in as the other user to reply."
+                   wrapText="true" styleClass="muted"/>
+        </VBox>
+    </center>
+</BorderPane>
