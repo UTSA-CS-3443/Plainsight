@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<GridPane xmlns:fx="http://javafx.com/fxml/1" fx:id="loginRoot"
+          fx:controller="edu.utsa.cs3443.plainsight.mason.LoginController" stylesheets="@plainsight.css"
+          styleClass="login-root">
+    <columnConstraints>
+        <ColumnConstraints percentWidth="46.3"/>
+        <ColumnConstraints percentWidth="53.7"/>
+    </columnConstraints>
+    <rowConstraints>
+        <RowConstraints percentHeight="100"/>
+    </rowConstraints>
+    <StackPane GridPane.columnIndex="0" styleClass="login-visual">
+        <Region styleClass="artwork-tint"/>
+        <VBox alignment="BOTTOM_LEFT" spacing="20">
+            <padding>
+                <Insets top="48" right="48" bottom="54" left="48"/>
+            </padding>
+            <Label text="Build seamlessly inside Plainsight." wrapText="true" styleClass="visual-title"/>
+            <Label text="A simple space for your class project. Create your own account and keep your conversations on this computer."
+                   wrapText="true" styleClass="visual-subtitle"/>
+        </VBox>
+    </StackPane>
+    <StackPane GridPane.columnIndex="1" styleClass="login-form-area">
+        <padding>
+            <Insets top="32" right="48" bottom="32" left="48"/>
+        </padding>
+        <VBox spacing="26" maxWidth="420" maxHeight="-Infinity">
+            <VBox spacing="10">
+                <Label text="PLAINSIGHT" styleClass="brand-badge"/>
+                <Label text="Welcome back" styleClass="login-title"/>
+                <Label text="Sign in or create an account on this computer." styleClass="muted" wrapText="true"/>
+            </VBox>
+            <VBox spacing="18">
+                <VBox spacing="8">
+                    <Label text="USERNAME" styleClass="field-label"/>
+                    <TextField fx:id="usernameField" promptText="Choose a username" styleClass="login-input"/>
+                </VBox>
+                <VBox spacing="8">
+                    <Label text="PASSWORD" styleClass="field-label"/>
+                    <PasswordField fx:id="passwordField" promptText="Enter your password" onAction="#handleLogin"
+                                   styleClass="login-input"/>
+                </VBox>
+            </VBox>
+            <VBox spacing="14">
+                <Button fx:id="loginButton" text="Sign In to Account" onAction="#handleLogin" defaultButton="true"
+                        maxWidth="Infinity" styleClass="primary-button"/>
+                <Button fx:id="registerButton" text="Create local account" onAction="#handleRegister"
+                        maxWidth="Infinity" styleClass="secondary-button"/>
+                <CheckBox fx:id="rememberCheckBox" text="Remember my username" styleClass="remember-check"/>
+                <Label fx:id="errorLabel" wrapText="true" styleClass="error-label"/>
+            </VBox>
+        </VBox>
+    </StackPane>
+</GridPane>

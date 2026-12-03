@@ -1,0 +1,542 @@
+/* Colors and dimensions from the Plainsight Figma design. */
+.root {
+    -fx-font-family: "Inter";
+    -fx-font-weight: normal;
+    -fx-font-size: 13px;
+    -fx-text-fill: #1e293b;
+    -fx-focus-color: #3b82f6;
+    -fx-faint-focus-color: transparent;
+}
+
+.label {
+    -fx-text-fill: #1e293b;
+}
+
+.button {
+    -fx-cursor: hand;
+    -fx-background-insets: 0;
+}
+
+.button:focused {
+    -fx-border-color: #60a5fa;
+    -fx-border-radius: 8;
+}
+
+.login-root, .login-form-area, .chat-root, .chat-viewport {
+    -fx-background-color: #f8fafc;
+}
+
+.login-visual {
+    -fx-background-color: #0f172a;
+    -fx-background-image: url("images/login-artwork.png");
+    -fx-background-repeat: no-repeat;
+    -fx-background-size: 100% auto;
+    -fx-background-position: center 20%;
+}
+
+.artwork-tint {
+    -fx-background-color: rgba(15, 23, 42, 0.60);
+}
+
+.visual-title {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.visual-subtitle {
+    -fx-font-size: 14px;
+    -fx-text-fill: #94a3b8;
+    -fx-line-spacing: 5;
+}
+
+.brand-badge {
+    -fx-background-color: #3b82f6;
+    -fx-text-fill: white;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-padding: 4 10;
+}
+
+.login-title {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+}
+
+.muted {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 14px;
+}
+
+.field-label {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.login-input {
+    -fx-background-color: white;
+    -fx-border-color: #e2e8f0;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-padding: 11 16;
+    -fx-pref-height: 44;
+    -fx-prompt-text-fill: #94a3b8;
+}
+
+.login-input:focused {
+    -fx-border-color: #3b82f6;
+}
+
+.primary-button {
+    -fx-background-color: #3b82f6;
+    -fx-text-fill: white;
+    -fx-background-radius: 8;
+    -fx-font-weight: bold;
+    -fx-padding: 13 20;
+    -fx-pref-height: 46;
+}
+
+.primary-button:hover {
+    -fx-background-color: #2563eb;
+}
+
+.primary-button:disabled {
+    -fx-opacity: 0.65;
+}
+
+.remember-check {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 12px;
+}
+
+.remember-check .box {
+    -fx-background-color: white;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+}
+
+.remember-check:selected .box {
+    -fx-background-color: #3b82f6;
+    -fx-border-color: #3b82f6;
+}
+
+.remember-check:selected .mark {
+    -fx-background-color: white;
+}
+
+.error-label {
+    -fx-text-fill: #dc2626;
+    -fx-font-size: 12px;
+}
+
+.space-rail {
+    -fx-background-color: #0f172a;
+}
+
+.space-button {
+    -fx-background-color: #334155;
+    -fx-text-fill: white;
+    -fx-background-radius: 24;
+    -fx-min-width: 48;
+    -fx-min-height: 48;
+    -fx-pref-width: 48;
+    -fx-pref-height: 48;
+    -fx-padding: 0;
+    -fx-font-weight: bold;
+}
+
+.space-active {
+    -fx-background-color: #3b82f6;
+    -fx-background-radius: 16;
+}
+
+.space-button:hover {
+    -fx-background-color: #2563eb;
+}
+
+.space-add {
+    -fx-background-color: transparent;
+    -fx-border-color: #475569;
+    -fx-border-style: segments(3, 3);
+    -fx-border-radius: 24;
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 28px;
+    -fx-font-weight: normal;
+}
+
+.rail-separator .line {
+    -fx-border-color: #334155;
+    -fx-border-width: 1 0 0 0;
+}
+
+.rail-settings {
+    -fx-background-color: #334155;
+    -fx-background-radius: 20;
+    -fx-min-width: 40;
+    -fx-min-height: 40;
+    -fx-padding: 9;
+}
+
+.line-icon {
+    -fx-fill: transparent;
+    -fx-stroke: #94a3b8;
+    -fx-stroke-width: 1.6;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+    -fx-scale-x: 0.75;
+    -fx-scale-y: 0.75;
+}
+
+.navigation-sidebar {
+    -fx-background-color: #1e293b;
+}
+
+.sidebar-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.outline-badge {
+    -fx-text-fill: #60a5fa;
+    -fx-font-size: 10px;
+    -fx-border-color: #60a5fa;
+    -fx-border-radius: 3;
+    -fx-padding: 1 5;
+}
+
+.category-label {
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+
+.sidebar-icon-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 18px;
+    -fx-padding: 0 4;
+}
+
+.sidebar-nav, .sidebar-logout {
+    -fx-background-color: transparent;
+    -fx-text-fill: #f8fafc;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-padding: 10 8;
+    -fx-graphic-text-gap: 12;
+}
+
+.sidebar-nav:hover, .sidebar-logout:hover {
+    -fx-background-color: #334155;
+}
+
+.sidebar-logout {
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 12px;
+    -fx-font-weight: normal;
+}
+
+.channel-list, .channel-list .virtual-flow, .channel-list .clipped-container, .channel-list .sheet {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.channel-list .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: #94a3b8;
+    -fx-padding: 8 10;
+    -fx-background-radius: 6;
+}
+
+.channel-list .list-cell:filled:hover {
+    -fx-background-color: #29374b;
+}
+
+.channel-list .list-cell:filled:selected {
+    -fx-background-color: #334155;
+    -fx-text-fill: white;
+}
+
+.channel-list .scroll-bar:vertical {
+    -fx-pref-width: 5;
+    -fx-background-color: transparent;
+}
+
+.channel-list .scroll-bar:horizontal {
+    -fx-pref-height: 0;
+    -fx-opacity: 0;
+}
+
+.sidebar-empty {
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 11px;
+    -fx-padding: 8;
+}
+
+.chat-header {
+    -fx-background-color: white;
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 0 0 1 0;
+}
+
+.channel-hash {
+    -fx-font-size: 23px;
+    -fx-font-weight: bold;
+}
+
+.channel-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.channel-description {
+    -fx-font-size: 12px;
+    -fx-text-fill: #64748b;
+}
+
+.workspace-search {
+    -fx-background-color: #f8fafc;
+    -fx-background-radius: 20;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 20;
+    -fx-padding: 8 14;
+    -fx-font-size: 12px;
+    -fx-prompt-text-fill: #94a3b8;
+}
+
+.workspace-search:focused {
+    -fx-border-color: #60a5fa;
+}
+
+.message-list, .message-list .virtual-flow, .message-list .clipped-container, .message-list .sheet {
+    -fx-background-color: #f8fafc;
+    -fx-background-insets: 0;
+}
+
+.message-list {
+    -fx-padding: 22 20 4 20;
+}
+
+.message-list .list-cell, .message-list .list-cell:filled:selected, .message-list .list-cell:filled:hover {
+    -fx-background-color: transparent;
+    -fx-padding: 5 8;
+}
+
+.message-avatar {
+    -fx-background-color: #e2e8f0;
+    -fx-background-radius: 17;
+    -fx-min-width: 32;
+    -fx-min-height: 32;
+    -fx-max-width: 32;
+    -fx-max-height: 32;
+    -fx-alignment: center;
+    -fx-font-size: 11px;
+    -fx-text-fill: #64748b;
+}
+
+.message-name {
+    -fx-font-size: 11px;
+    -fx-text-fill: #64748b;
+}
+
+.message-time {
+    -fx-font-family: "Monospaced";
+    -fx-font-size: 10px;
+    -fx-text-fill: #94a3b8;
+}
+
+.message-bubble {
+    -fx-background-color: white;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 10 14;
+    -fx-text-fill: #1e293b;
+    -fx-font-size: 13px;
+}
+
+.message-bubble-own {
+    -fx-background-color: #3b82f6;
+    -fx-border-color: #3b82f6;
+    -fx-text-fill: white;
+}
+
+.empty-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #334155;
+}
+
+.empty-subtitle {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 13px;
+}
+
+.composer {
+    -fx-background-color: #f1f5f9;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 12;
+}
+
+.message-input {
+    -fx-background-color: white;
+    -fx-border-color: #e2e8f0;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-padding: 12 16;
+    -fx-prompt-text-fill: #94a3b8;
+}
+
+.message-input:focused {
+    -fx-border-color: #93c5fd;
+}
+
+.send-button {
+    -fx-background-color: transparent;
+    -fx-min-width: 38;
+    -fx-min-height: 38;
+    -fx-padding: 4;
+}
+
+.send-button:hover {
+    -fx-background-color: #dbeafe;
+    -fx-background-radius: 8;
+}
+
+.send-button .line-icon {
+    -fx-stroke: #64748b;
+}
+
+.send-button:disabled {
+    -fx-opacity: 0.35;
+}
+
+.status-bar {
+    -fx-background-color: white;
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 1 0 0 0;
+}
+
+.status-dot {
+    -fx-fill: #3b82f6;
+}
+
+.connection-label {
+    -fx-font-family: "Monospaced";
+    -fx-font-size: 10px;
+    -fx-text-fill: #64748b;
+}
+
+.status-text {
+    -fx-font-size: 11px;
+    -fx-text-fill: #64748b;
+}
+
+.status-error {
+    -fx-text-fill: #dc2626;
+}
+
+.footer-brand {
+    -fx-font-family: "Monospaced";
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 11px;
+}
+
+.scroll-bar {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: #cbd5e1;
+    -fx-background-radius: 8;
+}
+
+.scroll-bar .track {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar .increment-button, .scroll-bar .decrement-button {
+    -fx-padding: 2;
+    -fx-background-color: transparent;
+}
+
+.secondary-button {
+    -fx-background-color: transparent;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-text-fill: #334155;
+    -fx-padding: 10 14;
+}
+
+.secondary-button:hover {
+    -fx-background-color: #e2e8f0;
+}
+
+
+/* Settings integration and the account's optional dark theme. */
+.settings-scroll, .settings-scroll > .viewport {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+}
+
+.dark-theme, .dark-theme .chat-viewport, .dark-theme .message-list, .dark-theme .message-list .virtual-flow, .dark-theme .message-list .clipped-container, .dark-theme .message-list .sheet {
+    -fx-background-color: #111827;
+}
+
+.dark-theme .label {
+    -fx-text-fill: #e2e8f0;
+}
+
+.dark-theme .muted, .dark-theme .field-label, .dark-theme .message-name, .dark-theme .message-time, .dark-theme .channel-description, .dark-theme .status-text {
+    -fx-text-fill: #94a3b8;
+}
+
+.dark-theme .chat-header, .dark-theme .status-bar {
+    -fx-background-color: #1e293b;
+    -fx-border-color: #334155;
+}
+
+.dark-theme .composer {
+    -fx-background-color: #1e293b;
+    -fx-border-color: #334155;
+}
+
+.dark-theme .text-field, .dark-theme .combo-box {
+    -fx-background-color: #0f172a;
+    -fx-text-fill: #e2e8f0;
+    -fx-border-color: #475569;
+}
+
+.dark-theme .combo-box .list-cell {
+    -fx-text-fill: #e2e8f0;
+    -fx-background-color: #1e293b;
+}
+
+.dark-theme .message-bubble {
+    -fx-background-color: #1e293b;
+    -fx-border-color: #334155;
+    -fx-text-fill: #e2e8f0;
+}
+
+.dark-theme .message-bubble-own {
+    -fx-background-color: #3b82f6;
+    -fx-border-color: #3b82f6;
+    -fx-text-fill: white;
+}
+
+.dark-theme .secondary-button {
+    -fx-text-fill: #e2e8f0;
+    -fx-border-color: #475569;
+}
+
+.dark-theme .secondary-button:hover {
+    -fx-background-color: #334155;
+}
