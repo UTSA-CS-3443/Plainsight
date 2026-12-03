@@ -1,4 +1,6 @@
-# Plainsight Final
+# Plainsight
+
+Project Repo for The Javasaurs
 
 Plainsight is a JavaFX desktop chat application built by **The Javasaurs** for UTSA CS3443: Application Programming. Users can create local accounts, organize conversations into servers and channels, manage friends, send direct messages, and change their settings.
 
